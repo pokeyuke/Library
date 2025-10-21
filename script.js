@@ -14,25 +14,29 @@ cancel.addEventListener("click", () => showLoginDialog(false))
 
 showBtn.addEventListener("click", bookDisplay)
 
-function Book(title, author, pages, read){
-
-    if (!new.target) {
-    throw Error("You must use the 'new' operator to call the constructor");
+class Book {
+  constructor(title, author, pages, read) {
+    this.id = crypto.randomUUID();
+    this.title = title;
+    this.author = author;
+    this.pages = pages;
+    this.read = read;
   }
-    this.id = crypto.randomUUID()
-    this.title = title
-    this.author = author
-    this.pages = pages
-    this.read = read
 
-    this.info = function(){
-        if(read){
-      return  "The " + this.title + " by " + this.author + ", " + this.pages +" read" }
-    else{
-        return  "The " + this.title + " by " + this.author + ", " + this.pages + " not read yet"
-    } 
+  info() {
+    if (this.read) {
+      return `The ${this.title} by ${this.author}, ${this.pages} read`;
+    } else {
+      return `The ${this.title} by ${this.author}, ${this.pages} not read yet`;
     }
+  }
+
+  toggleRead() {
+    this.read = !this.read;
+  }
 }
+
+
 
 function addBookToLibrary(title, author, pages, read){
     const newBook = new Book(title, author, pages, read)
@@ -44,9 +48,6 @@ function addBookToLibrary(title, author, pages, read){
  addBookToLibrary("Norwegian Woods", "Haruki Mukarami", 400, false);
 
 
-Book.prototype.toggleRead = function () {
-    this.read = !this.read;
-};
 
 
 
