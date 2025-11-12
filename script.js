@@ -7,6 +7,11 @@ const dialog = document.getElementById("new-book")
 const wrapper = document.querySelector(".wrapper")
 const bookForm = document.getElementById("book-form")
 
+// form fields
+const formTitle = document.getElementById("title")
+const formAuthor = document.getElementById("author")
+const formPages = document.getElementById("pages")
+const formRead = document.getElementById("read") 
 
 
 trigger.addEventListener("click", () => showLoginDialog(true))
@@ -43,9 +48,9 @@ function addBookToLibrary(title, author, pages, read){
     myLibrary.push(newBook)
 }
 
- addBookToLibrary("1984", "George Orwell", 300, true);
- addBookToLibrary("Animal Farm", "George Orwell", 200, true);
- addBookToLibrary("Norwegian Woods", "Haruki Mukarami", 400, false);
+  addBookToLibrary("1984", "George Orwell", 300, true);
+  addBookToLibrary("Animal Farm", "George Orwell", 200, true);
+  addBookToLibrary("Norwegian Woods", "Haruki Mukarami", 400, false);
 
 
 
@@ -76,7 +81,6 @@ function bookDisplay(){
     });
 });
 
-   
 document.querySelectorAll('.read-status').forEach(btn => {
     btn.addEventListener('click', (e) => {
         const bookId = e.target.getAttribute('data-id');
@@ -96,19 +100,43 @@ const showLoginDialog = (show) => show ? dialog.showModal() : dialog.close()
 
 dialog.addEventListener("click", (e) => !wrapper.contains(e.target) && dialog.close())
 
+
+
 bookForm.addEventListener("submit", function (e) {
     e.preventDefault();
     
+    formTitle.setCustomValidity("");
+    formAuthor.setCustomValidity("");
+    formPages.setCustomValidity("");
+
+    if (formTitle.value.trim() === "") {
+    formTitle.setCustomValidity("The title must be filled.");
+    }
+
+    if (formAuthor.value.trim() === "") {
+      formAuthor.setCustomValidity("The author must be filled.");
+    }
+
+    if (formPages.value.trim() === "") {
+      formPages.setCustomValidity("The pages field must be filled.");
+    } else if (isNaN(formPages.value.trim())) {
+      formPages.setCustomValidity("The pages field must be a number.");
+    }
+
+    if (!bookForm.checkValidity()) {
+    e.preventDefault();
+    bookForm.reportValidity(); // automatically shows the first invalid input message
+    return;
+  }
+
+
+
     const title = bookForm.title.value.trim();
     const author = bookForm.author.value.trim();
     const pages = parseInt(bookForm.pages.value.trim());
     const read = bookForm.read.checked;
 
-        if (!title || !author || isNaN(pages)) {
-        alert("Please fill in all fields correctly.");
-        return;
-    }
-
+        
     addBookToLibrary(title, author, pages, read);
     bookDisplay(); 
     bookForm.reset(); 
